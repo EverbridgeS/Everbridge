@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Everbridge Structured Solutions S.à r.l | Luxembourg Securitisation & Structured Capital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --charcoal: #1a1a1a;
+            --dark-grey: #2d2d2d;
+            --mid-grey: #4a4a4a;
+            --grey: #5f5f5f;
+            --light-grey: #d8d8d8;
+            --off-white: #fafafa;
+            --white: #ffffff;
+            --navy: #2c4563;
+            --navy-light: #4a6fa5;
+            --blue-accent: #5a7ba6;
+            --blue-pale: #e8eef5;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--white);
+            color: var(--dark-grey);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            font-weight: 300;
+        }
+
+        h2 {
+            font-size: clamp(2rem, 5vw, 3.8rem);
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+        }
+
+        h3 {
+            font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .small-caps {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--blue-accent);
+        }
+
+        p {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            letter-spacing: 0.01em;
+            line-height: 1.8;
+            color: var(--grey);
+            font-size: 1.05rem;
+        }
+
+        strong, b {
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+
+        /* Header with Centered Logo */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2rem 5%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--light-grey);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 1.2rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Centered Company Name Logo */
+        .company-logo {
+            text-align: center;
+        }
+
+        .company-name {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .company-divider {
+            width: 100%;
+            max-width: 600px;
+            height: 2px;
+            background: var(--charcoal);
+            margin: 0.5rem auto;
+        }
+
+        .company-tagline {
+            font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            color: var(--grey);
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        header.scrolled .company-name {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+        }
+
+        header.scrolled .company-tagline {
+            font-size: clamp(0.65rem, 1.2vw, 0.85rem);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--white) 0%, var(--blue-pale) 100%);
+            overflow: hidden;
+            padding-top: 120px;
+        }
+
+        /* Animated geometric background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(90, 123, 166, 0.08) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, 30px) rotate(10deg); }
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(44, 69, 99, 0.05) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            padding: 2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            z-index: 2;
+            position: relative;
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: var(--navy);
+            border: 2px solid var(--navy);
+            color: var(--white);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(44, 69, 99, 0.3);
+            max-width: 100%;
+            overflow: visible;
+        }
+
+        .hero h1 {
+            color: var(--black);
+            margin-bottom: 2rem;
+            max-width: 1000px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--navy);
+            font-weight: 400;
+        }
+
+        .hero-subtext {
+            color: var(--charcoal);
+            font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+            margin-bottom: 2rem;
+            font-weight: 400;
+            line-height: 1.7;
+            max-width: 850px;
+        }
+
+        .trust-line {
+            color: var(--charcoal);
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-line span {
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .trust-line span::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--blue-accent);
+            border-radius: 50%;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 1.3rem 3.5rem;
+            background: var(--navy);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(44, 69, 99, 0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--blue-accent);
+            transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: -1;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(44, 69, 99, 0.3);
+        }
+
+        .btn:hover::before {
+            left: 0;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .btn-outline::before {
+            background: var(--white);
+        }
+
+        .btn-outline:hover {
+            color: var(--navy);
+            border-color: var(--white);
+        }
+
+        /* Sections */
+        section {
+            padding: 8rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--navy) 0%, var(--blue-accent) 100%);
+        }
+
+        /* What We Do Section */
+        .what-we-do {
+            background: var(--white);
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .what-we-do-text p {
+            margin-bottom: 2rem;
+            color: var(--charcoal);
+        }
+
+        .what-we-do-visual {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, var(--blue-pale) 0%, var(--white) 100%);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(44, 69, 99, 0.12);
+        }
+
+        /* Decorative elements */
+        .what-we-do-visual::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            width: 200px;
+            height: 200px;
+            background: rgba(90, 123, 166, 0.1);
+            clip-path: polygon(0 0, 100% 0, 100% 100%);
+            animation: rotate 15s linear infinite;
+        }
+
+        .what-we-do-visual::after {
+            content: '';
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            width: 250px;
+            height: 250px;
+            background: rgba(44, 69, 99, 0.08);
+            clip-path: polygon(0 100%, 100% 0, 100% 100%);
+            animation: rotate 20s linear infinite reverse;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Solutions Grid */
+        .solutions {
+            background: var(--off-white);
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .solution-card {
+            background: var(--white);
+            padding: 3.5rem 2.5rem;
+            border-radius: 4px;
+            border-top: 4px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(44, 69, 99, 0.15);
+            border-top-color: var(--blue-accent);
+        }
+
+        .solution-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--blue-pale);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+
+        .solution-card h3 {
+            color: var(--black);
+            margin-bottom: 1.2rem;
+        }
+
+        .solution-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--charcoal);
+        }
+
+        /* Luxembourg Focus Section */
+        .luxembourg-focus {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--charcoal) 100%);
+            color: var(--white);
+            border-radius: 8px;
+            margin: 0 5%;
+            padding: 6rem 5%;
+        }
+
+        .luxembourg-focus .small-caps {
+            color: var(--blue-pale);
+        }
+
+        .luxembourg-focus h2 {
+            color: var(--white);
+        }
+
+        .luxembourg-focus h2::after {
+            background: linear-gradient(90deg, var(--white) 0%, var(--blue-accent) 100%);
+        }
+
+        .luxembourg-content {
+            max-width: 1000px;
+        }
+
+        .luxembourg-content h3 {
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .luxembourg-content p {
+            color: var(--white);
+            font-weight: 400;
+        }
+
+        .luxembourg-content p strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .luxembourg-list {
+            list-style: none;
+            margin: 3rem 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .luxembourg-list li {
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 3px solid var(--blue-pale);
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .luxembourg-list li strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .luxembourg-list li:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+
+        /* Execution Model Timeline */
+        .execution-model {
+            background: var(--white);
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 45px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: var(--light-grey);
+            z-index: 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            top: 45px;
+            left: 10%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--navy) 0%, var(--blue-accent) 100%);
+            z-index: 1;
+            animation: drawLine 2s ease forwards 0.5s;
+        }
+
+        @keyframes drawLine {
+            to { width: 80%; }
+        }
+
+        .timeline-item {
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-number {
+            width: 90px;
+            height: 90px;
+            background: var(--white);
+            border: 3px solid var(--navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 400;
+            color: var(--navy);
+            opacity: 0;
+            transform: scale(0);
+            animation: scaleIn 0.6s ease forwards;
+            box-shadow: 0 8px 30px rgba(44, 69, 99, 0.15);
+        }
+
+        .timeline-item:nth-child(1) .timeline-number { animation-delay: 0.6s; }
+        .timeline-item:nth-child(2) .timeline-number { animation-delay: 0.9s; }
+        .timeline-item:nth-child(3) .timeline-number { animation-delay: 1.2s; }
+        .timeline-item:nth-child(4) .timeline-number { animation-delay: 1.5s; }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .timeline-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            color: var(--navy);
+            font-weight: 500;
+        }
+
+        .timeline-item p {
+            font-size: 0.95rem;
+            text-align: center;
+            color: var(--charcoal);
+        }
+
+        /* Ecosystem Section */
+        .ecosystem {
+            background: var(--off-white);
+        }
+
+        .ecosystem-intro {
+            max-width: 800px;
+            margin-bottom: 4rem;
+            color: var(--charcoal);
+        }
+
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .ecosystem-item {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--navy);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+        }
+
+        .ecosystem-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(44, 69, 99, 0.12);
+            border-left-color: var(--blue-accent);
+        }
+
+        .ecosystem-item p {
+            font-size: 1.05rem;
+            margin: 0;
+            color: var(--charcoal);
+        }
+
+        /* Approach Section */
+        .approach {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--charcoal) 100%);
+            color: var(--white);
+            border-radius: 8px;
+            margin: 0 5%;
+            padding: 6rem 5%;
+        }
+
+        .approach .small-caps {
+            color: var(--blue-pale);
+        }
+
+        .approach h2 {
+            color: var(--white);
+        }
+
+        .approach h2::after {
+            background: linear-gradient(90deg, var(--white) 0%, var(--blue-accent) 100%);
+        }
+
+        .approach-content p {
+            color: var(--white);
+            font-size: 1.15rem;
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        .approach-content p strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .approach-principles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .principle {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 2rem;
+            border-radius: 4px;
+            border-left: 3px solid var(--blue-pale);
+            transition: all 0.3s ease;
+        }
+
+        .principle:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateX(5px);
+        }
+
+        .principle h4 {
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            margin: 0;
+        }
+
+        /* Contact CTA Section */
+        .contact-cta {
+            background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy) 100%);
+            text-align: center;
+            padding: 8rem 5%;
+            color: var(--white);
+            margin: 0 5%;
+            border-radius: 8px;
+        }
+
+        .contact-cta h2 {
+            color: var(--white);
+            margin-bottom: 2rem;
+        }
+
+        .contact-cta p {
+            color: var(--white);
+            font-size: 1.15rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+        }
+
+        .contact-cta p strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: var(--white);
+            max-width: 600px;
+            width: 90%;
+            padding: 3rem;
+            border-radius: 8px;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 20px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--grey);
+            transition: color 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            color: var(--navy);
+        }
+
+        .modal h2 {
+            margin-bottom: 2rem;
+            color: var(--navy);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark-grey);
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--light-grey);
+            border-radius: 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--blue-accent);
+            background: var(--white);
+            box-shadow: 0 4px 20px rgba(90, 123, 166, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-grey);
+            padding: 5rem 5%;
+            text-align: center;
+            border-top: 1px solid var(--charcoal);
+        }
+
+        .footer-logo-container {
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .footer-logo-main {
+            font-size: 2rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-logo-line {
+            width: 100%;
+            max-width: 500px;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .footer-logo-sub {
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 0.15em;
+            color: rgba(255, 255, 255, 0.85);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .footer-info {
+            margin-top: 3rem;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            margin: 0.7rem 0;
+        }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .footer-contact {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .footer-contact p {
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .footer-contact strong {
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .footer-contact a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-top: 0.3rem;
+        }
+
+        .footer-contact a:hover {
+            color: var(--white);
+        }
+
+        .footer-disclaimer {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 4px;
+            font-size: 0.8rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.75);
+            text-align: left;
+        }
+
+        .footer-disclaimer strong {
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 600;
+        }
+
+        /* Separator */
+        .separator {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, var(--light-grey) 50%, transparent 100%);
+            margin: 2.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .what-we-do {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .what-we-do-visual {
+                height: 350px;
+            }
+
+            .timeline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .timeline::before,
+            .timeline::after {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 5rem 5%;
+            }
+
+            .hero-content {
+                padding: 1rem 5%;
+            }
+
+            .hero-label {
+                font-size: 0.75rem;
+                letter-spacing: 0.08em;
+                padding: 0.7rem 1.5rem;
+            }
+
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+
+            .approach-principles {
+                grid-template-columns: 1fr;
+            }
+
+            .solutions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .trust-line {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .footer-logo-main {
+                font-size: 1.5rem;
+            }
+
+            .company-name {
+                font-size: 1.5rem;
+            }
+
+            .company-tagline {
+                font-size: 0.7rem;
+            }
+
+            header {
+                padding: 1.5rem 5%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-label {
+                font-size: 0.7rem;
+                letter-spacing: 0.06em;
+                padding: 0.6rem 1.2rem;
+                white-space: normal;
+                text-align: center;
+                line-height: 1.4;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Centered Company Logo -->
+    <header id="header">
+        <div class="header-content">
+            <div class="company-logo">
+                <div class="company-name">EVERBRIDGE</div>
+                <div class="company-divider"></div>
+                <div class="company-tagline">STRUCTURED SOLUTIONS</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-label">LUXEMBOURG · LONDON · INTERNATIONAL</div>
+            <h1><strong>Structured Capital</strong><br><span class="highlight">Cross-Border Precision</span></h1>
+            <p class="hero-subtext">Independent structuring and capital solutions platform. Not acting as arranger, distributor or placement agent unless specifically mandated. We support structuring and transaction execution alongside licensed counterparties focused on <strong>securitisation</strong>, <strong>structured debt</strong> and <strong>institutional-grade capital architecture</strong> across Luxembourg, the United Kingdom and international markets.</p>
+            <div class="trust-line">
+                <span>Luxembourg Structuring</span>
+                <span>Private Capital Markets</span>
+                <span>Institutional Execution</span>
+            </div>
+            <button class="btn" onclick="openModal()">Request Private Discussion</button>
+        </div>
+    </section>
+
+    <!-- What We Do Section -->
+    <section class="what-we-do" id="what-we-do">
+        <div class="what-we-do-text">
+            <div class="section-header">
+                <p class="small-caps">Our Platform</p>
+                <h2>What We Do</h2>
+            </div>
+            <p>Everbridge Structured Solutions is an <strong>independent structuring and capital solutions platform</strong> focused on the design and execution of <strong>private structured capital transactions</strong> using <strong>Luxembourg securitisation frameworks</strong> and international capital markets infrastructure.</p>
+            <p>Transaction execution is typically performed alongside regulated service providers including paying agents, administrators, fiduciaries and other licensed financial institutions.</p>
+            <p>We focus exclusively on private, transaction-driven capital solutions involving professional counterparties and institutional capital participants.</p>
+            <p>We do not manufacture financial products for mass distribution and do not operate retail-facing investment platforms.</p>
+            <p>We support <strong>sponsors, originators and capital partners</strong> in structuring efficient, scalable and institutionally robust capital solutions across multiple jurisdictions.</p>
+            <p>Our work sits at the intersection of <strong>structured finance, private capital markets</strong> and <strong>cross-border investment structuring.</strong></p>
+        </div>
+        <div class="what-we-do-visual"></div>
+    </section>
+
+    <!-- Core Solutions Section -->
+    <section class="solutions" id="solutions">
+        <div class="section-header">
+            <p class="small-caps">Services</p>
+            <h2>Core Solutions</h2>
+        </div>
+        <div class="solutions-grid">
+            <div class="solution-card">
+                <div class="solution-icon">01</div>
+                <h3>Luxembourg Securitisation Structuring</h3>
+                <p>Design and implementation of <strong>securitisation structures</strong> using Luxembourg securitisation vehicles for <strong>private placements</strong>, structured note issuance and <strong>institutional capital raising.</strong></p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">02</div>
+                <h3>Structured Debt & Note Programmes</h3>
+                <p>Design and implementation of <strong>private note issuance platforms</strong>, including <strong>multi-compartment structures</strong>, private placements and structured debt instruments tailored to specific asset strategies.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">03</div>
+                <h3>Cross-Border Capital Structuring</h3>
+                <p>Capital structuring across <strong>Luxembourg, UK, EU, Switzerland</strong> and selected international jurisdictions, with a focus on <strong>tax efficiency</strong>, regulatory clarity and operational scalability.</p>
+            </div>
+            <div class="solution-card">
+                <div class="solution-icon">04</div>
+                <h3>Professional Counterparty Engagement</h3>
+                <p>Structuring of <strong>private credit solutions</strong>, revenue-linked financing structures and <strong>hybrid capital instruments</strong> for growth companies and real asset strategies involving professional counterparties.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Luxembourg Focus Section -->
+    <section class="luxembourg-focus" id="luxembourg">
+        <div class="section-header">
+            <p class="small-caps">Jurisdiction</p>
+            <h2>Why Luxembourg</h2>
+        </div>
+        <div class="luxembourg-content">
+            <p>Luxembourg remains <strong>one of the most sophisticated jurisdictions globally</strong> for structured capital and securitisation transactions.</p>
+            
+            <h3>Key advantages include:</h3>
+            <ul class="luxembourg-list">
+                <li><strong>Flexible securitisation frameworks</strong></li>
+                <li><strong>Strong legal certainty</strong> and investor familiarity</li>
+                <li><strong>Extensive double tax treaty network</strong></li>
+                <li><strong>Established capital markets infrastructure</strong></li>
+                <li><strong>Private placement friendly environment</strong></li>
+            </ul>
+            
+            <p>Luxembourg structures continue to be <strong>widely accepted by institutional investors</strong>, private banks and cross-border capital providers.</p>
+            <p style="margin-top: 2rem;">We work within established Luxembourg and international service provider ecosystems and align transaction structures with applicable regulatory and market practice standards.</p>
+        </div>
+    </section>
+
+    <!-- Execution Model Section -->
+    <section class="execution-model" id="execution">
+        <div class="section-header">
+            <p class="small-caps">Process</p>
+            <h2>Execution Model</h2>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-number">01</div>
+                <h3>Origination</h3>
+                <p><strong>Transaction review</strong>, structuring concept design and feasibility analysis.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-number">02</div>
+                <h3>Structuring</h3>
+                <p><strong>Legal and capital architecture design</strong>, vehicle structuring and compartment structuring.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-number">03</div>
+                <h3>Execution</h3>
+                <p><strong>Coordination</strong> with legal counsel, corporate service providers, paying agents and administrators.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-number">04</div>
+                <h3>Lifecycle Support</h3>
+                <p><strong>Ongoing advisory</strong> and structural optimization support.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Transaction Ecosystem Section -->
+    <section class="ecosystem" id="ecosystem">
+        <div class="section-header">
+            <p class="small-caps">Network</p>
+            <h2>Transaction Ecosystem</h2>
+        </div>
+        <p class="ecosystem-intro">We work alongside an <strong>established ecosystem</strong> of professional service providers including:</p>
+        <div class="ecosystem-grid">
+            <div class="ecosystem-item">
+                <p><strong>Luxembourg</strong> corporate service providers</p>
+            </div>
+            <div class="ecosystem-item">
+                <p><strong>International law firms</strong> (Luxembourg, UK and EU)</p>
+            </div>
+            <div class="ecosystem-item">
+                <p><strong>Paying agents</strong> and settlement infrastructure providers</p>
+            </div>
+            <div class="ecosystem-item">
+                <p><strong>Private banks</strong> and institutional distributors</p>
+            </div>
+            <div class="ecosystem-item">
+                <p><strong>Administration, accounting</strong> and reporting providers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section class="approach" id="approach">
+        <div class="section-header">
+            <p class="small-caps">Philosophy</p>
+            <h2>Approach</h2>
+        </div>
+        <div class="approach-content">
+            <p>We focus on <strong>precision structuring</strong> and <strong>long-term capital architecture</strong> rather than product distribution.</p>
+            
+            <p>Our role is typically focused on structuring architecture, transaction coordination and capital framework design.</p>
+            
+            <div class="approach-principles">
+                <div class="principle">
+                    <h4>Institutional Discipline</h4>
+                </div>
+                <div class="principle">
+                    <h4>Regulatory-Aware Design</h4>
+                </div>
+                <div class="principle">
+                    <h4>Cross-Border Structuring Expertise</h4>
+                </div>
+                <div class="principle">
+                    <h4>Long-Term Capital Scalability</h4>
+                </div>
+            </div>
+            
+            <p>We operate on a <strong>selective, transaction-driven basis</strong> with professional counterparties and capital partners.</p>
+            
+            <p>Structures are designed to remain consistent with private placement and non-public issuance frameworks unless otherwise specifically structured and regulated.</p>
+            
+            <p style="margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(255, 255, 255, 0.2);">We operate as an independent structuring and transaction design partner and do not perform regulated investment, distribution or deposit-taking activities unless mandated through appropriately licensed counterparties.</p>
+        </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="contact-cta">
+        <h2>Discuss a Transaction or<br>Structuring Concept</h2>
+        <p>We work with <strong>sponsors, originators and capital partners</strong> on a selective basis. If you are exploring a structured capital or securitisation transaction, we welcome a <strong>confidential initial discussion.</strong></p>
+        <button class="btn btn-outline" onclick="openModal()">Request Private Discussion</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo-container">
+            <div class="footer-logo">
+                <div class="footer-logo-main">EVERBRIDGE</div>
+                <div class="footer-logo-line"></div>
+                <div class="footer-logo-sub">Structured Solutions S.à r.l</div>
+            </div>
+        </div>
+        <div class="footer-info">
+            <p class="footer-tagline">Structured Capital & Securitisation Structuring</p>
+            <p>Luxembourg | United Kingdom | International</p>
+            
+            <div class="footer-contact">
+                <p><strong>Office Location:</strong><br>2 Place de Strasbourg<br>L-2562 Luxembourg</p>
+                <p><strong>Email:</strong><br><a href="/cdn-cgi/l/email-protection#dd98abb8afbfafb4b9bab8f091a8a5b8b0bfb2a8afba9db2a8a9b1b2b2b6f3beb2b0"><span class="__cf_email__" data-cfemail="e8ad9e8d9a8a9a818c8f8dc5a49d908d858a879d9a8fa8879d9c84878783c68b8785">[email&#160;protected]</span></a></p>
+                <p><strong>Phone:</strong><br><a href="tel:+352621209555">+352 621 209 555</a></p>
+            </div>
+            
+            <div class="footer-disclaimer">
+                <p><strong>Regulatory Disclosure:</strong> We operate as an independent structuring and transaction design partner and do not perform regulated investment, distribution or deposit-taking activities unless mandated through appropriately licensed counterparties. Transaction execution is typically performed alongside regulated service providers including paying agents, administrators, fiduciaries and other licensed financial institutions. We focus exclusively on private, transaction-driven capital solutions involving professional counterparties and institutional capital participants. Structures are designed to remain consistent with private placement and non-public issuance frameworks unless otherwise specifically structured and regulated.</p>
+            </div>
+            
+            <p style="margin-top: 2rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.7);">© 2026 Everbridge Structured Solutions S.à r.l</p>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h2>Request Discussion</h2>
+            <form id="contactForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">Company</label>
+                    <input type="text" id="company" name="company" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Modal functions
+        function openModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('contactModal').addEventListener('click', (e) => {
+            if (e.target.id === 'contactModal') {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Form submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                company: document.getElementById('company').value,
+                message: document.getElementById('message').value
+            };
+
+ 
